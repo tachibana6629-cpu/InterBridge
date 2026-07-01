@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>A-RESORT</title>
+        <link rel="stylesheet" type="text/css" href="base.css">
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script type="text/javascript" src="app.js"></script>
+    </head>
+    <body>
+        <!-- ここに追記 -->
+         <header class="header" id="top">
+            <div class="nav">
+                <div class="logo">
+                    <img src="./images/logo.png" alt="A-RESORTのロゴ" class="A-RESORT">
+                </div>    
+                <ul class="menu">
+                    <li><a href="#resorts">施設</a></li>
+                    <li><a href="#activities">体験</a></li>
+                    <li><a href="#proposal">特集</a></li>
+                    <li><a href="#notice">お知らせ</a></li>
+                    <li><a href="#contact">お問い合わせ</a></li>
+                </ul>
+                <button class="btn">空室検索</button>
+                <div class="modal">
+                    <div class="modal-content">
+                        <h2>空室検索</h2>
+                        <form class="serach-form">
+                            <div class="form-group">
+                                <label for="destination">目的地・ホテル名など</label>
+                                <input id="destination" name="destination" type="text">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkin">チェックイン</label>
+                                <input id="checkin" name="checkin" type="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout">チェックアウト</label>
+                                <input id="checkout" name="checkout" type="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="guest">宿泊人数</label>
+                                <input id="guest" name="guest" type="number" min="1">
+                            </div>
+                            <button type="submit" class="search-btn">
+                                調べる
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>    
+            <div class="hero">
+                <h1>Take memories,<br>leave footprints.</h1>
+            </div>
+        </header>
+    <!--リゾート施設-->
+        <section class="resorts" id="resorts">
+            <h2 class="section-title">リゾート施設</h2>
+            <div class="resort-grid-container">
+                <div class="resort-category">
+                    <p class="category-label">《国内》</p>
+                    <div class="resort-grid">
+                        <div class="resort-item">
+                            <img src="images/pic1.jpeg" alt="北海道">
+                            <p>北海道<br>洞爺湖リゾート</p>
+                        </div>
+                        <div class="resort-item">
+                            <img src="images/pic2.jpeg" alt="千葉">
+                            <p>千葉<br>舞浜リゾート</p>
+                        </div>
+                        <div class="resort-item">
+                            <img src="images/pic3.jpeg" alt="神奈川">
+                            <p>神奈川<br>湘南リゾート</p>
+                        </div>
+                        <div class="resort-item">
+                            <img src="images/pic4.jpeg" alt="静岡">
+                            <p>静岡<br>白浜リゾート</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="resort-category">
+                    <p class="category-label">《国外》</p>
+                    <div class="resort-grid">
+                        <div class="resort-item">
+                            <img src="images/pic5.jpeg" alt="インドネシア">
+                            <p>インドネシア<br>バリ島リゾート</p>
+                        </div>
+                        <div class="resort-item">
+                            <img src="images/pic6.jpeg" alt="アメリカ">
+                            <p>アメリカ<br>ハワイリゾート</p>
+                        </div>
+                        <div class="resort-item">
+                            <img src="images/pic7.jpeg" alt="タイ">
+                            <p>タイ<br>プーケットリゾート</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <!--おすすめの体験-->
+        <section class="activities" id="activities">
+            <h2 class="activities-title">おすすめの体験</h2>
+            <div class="activities-grid">
+                <div class="wedding-item">
+                    <img src="images/grid1.png" alt="リゾート">
+                    <p>RESORT WEDDING</p>
+                </div>    
+                <div class="activities-item">
+                    <img src="images/grid2.png" alt="活動">
+                    <p>ACTIVITIES</p>
+                </div>
+                <div class="relaxation-item">
+                    <img src="images/grid3.png" alt="リラクゼーション">
+                    <p>RELAXATION</p>
+                </div> 
+                <div class="bottom-row">
+                    <div class="event-item">
+                        <img src="images/grid4.png" alt="イベント">
+                        <p>UP COMING EVENT</p>
+                    </div>
+                    <div class="open-item">
+                        <img src="images/grid5.png" alt="オープン">
+                        <p>10.15 GRAND OPEN</p>
+                    </div>
+                </div> 
+            </div>
+            <div class="btn-wrap">
+                <a href="#" class="more-link">
+                一覧へ
+                 <span class="arrow">＞</span>
+                </a>   
+            </div> 
+        </section>
+    <!--旅の提案-->
+        <section class="proposal" id="proposal">
+            <h2 class="section-title">旅の提案</h2>
+            <div class="proposal-image fade-up">
+                <img src="images/hayawari.png" alt="旅の提案">
+            </div>
+            <div class="btn-wrap">
+                <a href="#" class="more-link">
+                一覧へ 
+                <span class="arrow">＞</span>
+                </a>
+            </div>
+        </section>
+    <!--お知らせ-->
+        <section class="notice" id="notice">
+            <h2 class="notice-title">お知らせ</h2>
+            <div class="topics-list">
+                <div class="topic-item">
+                    <img src="images/logo.png" alt="A-RESORTのロゴ">
+                    <p> 
+                        <span class="topic-title">トピックス</span><br>
+                        2022年03月25日<br>【石垣リゾート】29歳以下限定 開業特別プラン 予約受付開始！
+                    </p>
+                </div>
+                <div class="topic-item">
+                    <img src="images/logo.png" alt="A-RESORTのロゴ">
+                    <p> 
+                        <span class="topic-title">トピックス</span><br>
+                        2022年03月19日<br>
+                        【湘南リゾート】開放感のあるプールサイドでビールを楽しむ「ビアフェス」開催
+                    </p>
+                </div>
+                <div class="topic-item">
+                    <img src="images/logo.png" alt="A-RESORTのロゴ">
+                    <p> 
+                        <span class="topic-title">トピックス</span><br>
+                        2022年03月06日<br>
+                        【屋久島リゾート】春の訪れを祝う「花咲かまつり」開催 ❘ 期間2022年3月3日~2022年3月21日
+                    </p>
+                </div>
+            </div>
+            <div class="btn-wrap">
+                <a href="#" class="more-link">
+                一覧へ 
+                <span class="arrow">＞</span>
+                </a>
+            </div>
+        </section>
+        <!--フッター-->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <img src="images/logo.png" alt="A-RESORTのロゴ">
+                    <nav class="footer-nav">
+                        <a href="#">COMPANY</a>
+                        <a href="#">BLOG</a>
+                        <a href="#">CONTACT</a>
+                    </nav>
+                </div> 
+                <div class="footer-bottom">  
+                    <a href="#top" class="back-top">
+                        TOPに戻る
+                    </a>     
+                    <p class="copyright">
+                        2022 A-RESORT All rights reserved.
+                    </p>
+                </div>    
+            </div>
+        </footer>            
+    </body>
+</html>

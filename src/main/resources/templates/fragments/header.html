@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Header</title>
+</head>
+
+<body>
+<header th:fragment="header">
+
+    <div class="container d-flex justify-content-between align-items-center py-3">
+
+        <!-- ロゴ -->
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            InterBridge
+        </a>
+
+        <!-- ログイン前 -->
+        <div sec:authorize="isAnonymous()">
+            <a class="btn btn-outline-primary" th:href="@{/auth/login}">
+                ログイン
+            </a>
+        </div>
+
+        <!-- ログイン後 -->
+        <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+
+            <span sec:authentication="name"></span>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-outline-danger">
+                    ログアウト
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+</header>
+</body>
+</html>
