@@ -1,0 +1,17 @@
+.app-header {
+    background-color: #ffffff;
+}
+
+.header-logo {
+    height: 42px;
+    width: auto;
+}
+
+.app-title {
+    color: #0B5CAD;
+    font-size: 1.2rem;
+}
+
+.navbar-brand {
+    text-decoration: none;
+}

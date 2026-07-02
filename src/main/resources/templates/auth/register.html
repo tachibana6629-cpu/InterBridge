@@ -13,20 +13,27 @@
                     <h4 class="text-center">ユーザー登録</h4>
                 </div>
                 <div class="card-body">
-                    <form action="#" method="post">
-                        <label for="username">ユーザー名</label>
-                        <input type="text" class="form-control" id="username" name="username">
+                    <form th:action="@{/auth/store}" method="post">
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}">
+
+                        <label for="name">ユーザー名</label>
+                        <input type="text" class="form-control" id="name" name="name">
                         <label for="email">メールアドレス</label>
                         <input type="email" class="form-control" id="email" name="email">
                         <label for="password">パスワード</label>
                         <input type="password" class="form-control" id="password" name="password">
-                        <label for="passwordConfirmation">パスワード確認</label>
-                        <input type="password" class="form-control" id="passwordConfirmation" name="passwordConfirmation">
+                        <label for="confirmPassword">パスワード確認</label>
+                        <input type="password"
+                               class="form-control"
+                               id="confirmPassword"
+                               name="confirmPassword">
                         <div class="text-right mt-3">
                         <a th:href="@{/login}">ログインはこちら</a>
                         </div>
+                        <button type="submit">登録</button>
                     </form>
-                    <button type="submit">ログイン</button>
                 </div>
             </div>
         </div>
