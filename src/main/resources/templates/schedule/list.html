@@ -1,10 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>日程一覧</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 <body>
+    <div id="scheduleToast"
+         class="alert alert-success position-fixed top-0 start-50 translate-middle-x mt-3 d-none"
+         style="z-index: 9999; min-width:350px;">
 
+        日程を登録しました。
+
+    </div>
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>日程一覧</h2>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#scheduleCreateModal">
+                ＋ 日程登録
+            </button>
+        </div>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>タイトル</th>
+                    <th>インタビュイー</th>
+                    <th>日時</th>
+                    <th>場所</th>
+                    <th>状態</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#scheduleEditModal">
+                            Spring Boot入門
+                        </a>
+                    </td>
+                    <td>山田 太郎</td>
+                    <td>2026/07/10 10:00</td>
+                    <td>Google Meet</td>
+                    <td>
+                        <span class="badge bg-success">予定</span>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#scheduleDeleteModal">
+                            削除
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!--日程登録モーダル-->
+    <div class="modal fade" id="scheduleCreateModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">日程登録</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">記事選択</label>
+                        <select class="form-select">
+                            <option>Spring Boot入門</option>
+                            <option>Git研修</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">インタビュイー</label>
+                        <select class="form-select">
+                            <option>山田 太郎</option>
+                            <option>佐藤 花子</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">日付</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="form-label fw-bold">開始時間</label>
+                            <input type="time" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label class="form-label fw-bold">終了時間</label>
+                            <input type="time" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label class="form-label fw-bold">場所</label>
+                        <input type="text" class="form-control" placeholder="Google Meet / 会議室 / URL">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">備考</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        キャンセル
+                    </button>
+                    <button type="button" id="scheduleCreateButton" class="btn btn-success">
+                        登録する
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--日程編集モーダル-->
+    <div class="modal fade" id="scheduleEditModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">日程編集</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">記事選択</label>
+                        <select class="form-select">
+                            <option selected>Spring Boot入門</option>
+                            <option>Git研修</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">インタビュイー</label>
+                        <select class="form-select">
+                            <option selected>山田 太郎</option>
+                            <option>佐藤 花子</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">日付</label>
+                        <input type="date" value="2026-07-10" class="form-control">
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label class="form-label fw-bold">開始時間</label>
+                            <input type="time" value="10:00" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label class="form-label fw-bold">終了時間</label>
+                            <input type="time" value="11:00" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label class="form-label fw-bold">場所</label>
+                        <input type="text" value="Google Meet" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">備考</label>
+                        <textarea rows="3"
+                                  class="form-control">事前に質問を共有済み</textarea>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        キャンセル
+                    </button>
+                    <button type="button" id="scheduleEditButton" class="btn btn-primary">
+                        更新する
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--削除確認モーダル-->
+    <div class="modal fade" id="scheduleDeleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger">
+                        日程削除
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <p class="mb-2">
+                        この日程を削除しますか？
+                    </p>
+
+                    <small class="text-muted">
+                        削除すると元に戻せません。
+                    </small>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        キャンセル
+                    </button>
+
+                    <button type="button"
+                            id="scheduleDeleteButton"
+                            class="btn btn-danger">
+                        削除する
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
