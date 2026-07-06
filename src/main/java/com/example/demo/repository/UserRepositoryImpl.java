@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -94,5 +95,17 @@ public class UserRepositoryImpl implements UserRepository{
                 user.getRole(),
                 user.getStatus()
         );
+    }
+
+    @Override
+    public List<UserEntity> getIntervieweeList() {
+        String sql = """
+            SELECT *
+            FROM users
+            WHERE role = 'INTERVIEWEE'
+            ORDER BY name ASC
+            """;
+
+        return jdbcTemplate.query(sql, new UserEntityRowMapper());
     }
 }

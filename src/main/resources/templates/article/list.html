@@ -36,7 +36,7 @@
 
                     <div class="col text-end">
 
-                        <button class="btn btn-success">
+                        <button class="btn btn-outline-success">
                             CSV出力
                         </button>
 
@@ -46,48 +46,33 @@
 
                 <!-- テーブル -->
                 <table class="table table-hover align-middle">
-
                     <thead class="table-light">
-
-                    <tr>
-                        <th>タイトル</th>
-                        <th>インタビュイー</th>
-                        <th>担当者</th>
-                        <th>ステータス</th>
-                        <th>公開日</th>
-                    </tr>
-
+                        <tr>
+                            <th>タイトル</th>
+                            <th>投稿者</th>
+                            <th>インタビュイー</th>
+                            <th>ステータス</th>
+                            <th>公開日</th>
+                            <th></th>
+                        </tr>
                     </thead>
 
                     <tbody>
-
-                    <tr>
-                        <td>
-                            <a th:href="@{/articles/1}">
-                                Spring Boot入門
-                            </a>
-                        </td>
-                        <td>山田 太郎</td>
-                        <td>鈴木</td>
-                        <td>
-                            <span class="badge bg-success">
-                                公開
-                            </span>
-                        </td>
-                        <td>2026/07/02</td>
-                    </tr>
-
-                    <tr>
-                        <td>Git研修</td>
-                        <td>佐藤 花子</td>
-                        <td>田中</td>
-                        <td>
-                            <span class="badge bg-secondary">
-                                下書き
-                            </span>
-                        </td>
-                        <td>―</td>
-                    </tr>
+                        <tr th:each="article : ${articleList}">
+                            <td>
+                                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">
+                                    記事タイトル
+                                </a>
+                            </td>
+                            <td th:text="${article.writerName}">投稿者</td>
+                            <td th:text="${article.intervieweeName}">インタビュイー</td>
+                            <td>
+                                <span class="badge" th:classappend="${article.status == '公開'} ? ' bg-success': (${article.status == '下書き'} ? ' bg-secondary' : ' bg-warning')" th:text="${article.status}"></span>
+                            </td>
+                            <td th:text="${article.publishedAt != null ? #temporals.format(article.publishedAt, 'yyyy/MM/dd') : '―'}">
+                                2026/07/02
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

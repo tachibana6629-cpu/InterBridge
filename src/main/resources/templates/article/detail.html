@@ -31,33 +31,19 @@
                 </div>
 
                 <div class="row g-4">
-
                     <div class="col-md-8">
                         <div class="card h-100">
                             <div class="card-body">
-
                                 <div class="mb-4">
-                                    <h5>タイトル</h5>
-                                    <p>Spring Boot入門</p>
+                                    <h5 th:text="${article.title}">タイトル</h5>
                                 </div>
-                                <div id="publishAlert"
-                                     class="alert alert-success alert-dismissible fade show d-none"
-                                     role="alert">
+                                <div id="publishAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
                                     公開情報を登録しました。
-                                    <button type="button"
-                                            class="btn-close"
-                                            data-bs-dismiss="alert">
-                                    </button>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                                 </div>
-
-                                <div class="mb-4">
-                                    <h5>本文</h5>
-                                    <p>
-                                        ここに記事本文が入ります。<br>
-                                        後ほどDBから取得して表示します。
-                                    </p>
+                                <div th:text="${article.content}">
+                                    本文
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -66,28 +52,33 @@
                         <div class="card h-100">
                             <div class="card-body">
                                 <div class="mb-4">
-                                    <h5>ステータス</h5>
-                                    <span id="articleStatusBadge" class="badge bg-success">公開</span>
+                                    <p>ステータス：
+                                        <span th:text="${article.status}">DRAFT</span>
+                                    </p>
                                 </div>
 
                                 <div class="row mb-2">
                                     <div class="col-4 fw-bold">投稿者</div>
-                                    <div class="col-8">テストライター</div>
+                                    <div class="col-8" th:text="${article.writerName}">テストライター</div>
                                 </div>
 
                                 <div class="row mb-2">
                                     <div class="col-4 fw-bold">インタビュイー</div>
-                                    <div class="col-8">山田太郎</div>
+                                    <div class="col-8" th:text="${article.intervieweeName}">山田太郎</div>
                                 </div>
 
                                 <div class="row mb-2">
                                     <div class="col-4 fw-bold">投稿日</div>
-                                    <div class="col-8">2026/07/02</div>
+                                    <div class="col-8" th:text="${article.publishedAt != null ? #temporals.format(article.publishedAt, 'yyyy/MM/dd') : '―'}">
+                                        2026/07/02
+                                    </div>
                                 </div>
 
                                 <div class="row mb-2">
                                     <div class="col-4 fw-bold">更新日</div>
-                                    <div class="col-8">2026/07/02</div>
+                                    <div class="col-8" th:text="${article.updatedAt != null ? #temporals.format(article.updatedAt, 'yyyy/MM/dd') : '―'}">
+                                        2026/07/02
+                                    </div>
                                 </div>
 
                                 <div class="row mb-2">
@@ -96,7 +87,7 @@
                                 </div>
 
                                 <div sec:authorize="hasAnyRole('ADMIN', 'WRITER')" class="d-grid gap-2 mt-5">
-                                    <a th:href="@{/articles/edit/1}" class="btn btn-primary">
+                                    <a th:href="@{/articles/edit/{id}(id=${article.id})}" class="btn btn-primary">
                                         編集
                                     </a>
                                     <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#requestModal">
@@ -197,7 +188,7 @@
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label class="form-label fw-bold">記事タイトル</label>
-                                <input type="text" class="form-control" value="Spring Boot入門" readonly>
+                                <input type="text" class="form-control" th:value="${article.title}" readonly>
                             </div>
 
                             <div class="mb-3">
