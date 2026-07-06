@@ -37,7 +37,20 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authReq -> authReq
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/error").permitAll()
                         .requestMatchers("/auth/**", "/login").permitAll()
+                        //管理者のみ
+                        .requestMatchers("/users/**")
+                        .hasRole("ADMIN")
+                        //管理者・ライター
+                        .requestMatchers("/articles/create/**")
+                        .hasAnyRole("ADMIN", "WRITER")
+                        .requestMatchers("/articles/edit/**")
+                        .hasAnyRole("ADMIN", "WRITER")
+                        .requestMatchers("/schedules/**")
+                        .hasAnyRole("ADMIN", "WRITER")
                         .anyRequest().authenticated()
+                )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedPage("/403")
                 );
 
         return http.build();

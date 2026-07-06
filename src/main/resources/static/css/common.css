@@ -1,0 +1,112 @@
+.app-header {
+    background-color: #ffffff;
+}
+
+.header-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.app-title {
+    color: #0B5CAD;
+    font-size: 1.2rem;
+}
+
+.navbar-brand {
+    text-decoration: none;
+}
+
+.menu-group {
+    padding: 18px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 0;
+    color: #212529;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.submenu {
+    padding: 10px 0 10px 42px;
+    color: #495057;
+    text-decoration: none;
+}
+
+.submenu:hover {
+    color: #0d6efd;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.material-symbols-outlined {
+    vertical-align: middle;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:18px;
+    margin-bottom:20px;
+
+    background:#f8f9fa;
+    border-radius:14px;
+}
+
+.profile-icon{
+    font-size:70px !important;
+    color:#6c757d;
+}
+
+.profile-box h5{
+    margin:0;
+    font-weight:700;
+}
+
+.profile-box p{
+    margin:0;
+    color:#6c757d;
+    font-size:.95rem;
+}
+
+.menu-icon,
+.schedule-icon,
+.user-icon{
+    font-size: 28px;
+}
+
+.logout-menu {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 0;
+
+    background: none;
+    border: none;
+
+    color: #6c757d;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.logout-menu:hover {
+
+    color: #dc3545;
+
+    background-color: #fff5f5;
+
+    border-radius: 8px;
+}

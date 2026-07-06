@@ -1,35 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+
 <body>
-  <div id="navArea">
+<aside th:fragment="sidebar" class="sidebar">
+  <nav class="list-group">
 
-    <nav>
-      <div class="inner">
-        <ul>
-          <li><a href="#">Text</a></li>
-          <li><a href="#">Text</a></li>
-          <li><a href="#">Text</a></li>
-        </ul>
-      </div>
-    </nav>
+    <a th:href="@{/articles}" class="list-group-item list-group-item-action">
+      記事一覧
+    </a>
 
-    <div class="toggle_btn">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+    <a th:href="@{/schedules}" class="list-group-item list-group-item-action">
+      日程一覧
+    </a>
 
-    <div id="mask"></div>
+    <a th:href="@{/users}" class="list-group-item list-group-item-action">
+      ユーザー管理
+    </a>
 
-  </div>
-
-  <main>
-    <h1>Hamburger Menu Sample03</h1>
-  </main>
-
+  </nav>
+</aside>
 </body>
 </html>

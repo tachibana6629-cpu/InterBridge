@@ -140,3 +140,90 @@ if (scheduleDeleteButton) {
     });
 
 }
+
+const csvButton = document.getElementById("csvImportButton");
+
+if (csvButton) {
+
+    csvButton.addEventListener("click", function () {
+
+        const modalElement = document.getElementById("csvImportModal");
+        const modal = bootstrap.Modal.getInstance(modalElement);
+        modal.hide();
+
+        const toast = document.getElementById("userToast");
+
+        toast.classList.remove("d-none");
+
+        setTimeout(function () {
+            toast.classList.add("d-none");
+        }, 2500);
+
+    });
+
+}
+
+const sideMenu = document.getElementById("sideMenu");
+
+if (sideMenu) {
+
+    sideMenu.addEventListener("hidden.bs.offcanvas", function () {
+
+        document.querySelectorAll("#sideMenu .collapse.show").forEach(function (item) {
+
+            bootstrap.Collapse.getOrCreateInstance(item).hide();
+
+        });
+
+    });
+
+}
+
+const approveConfirmButton = document.getElementById("approveConfirmButton");
+
+if (approveConfirmButton) {
+    approveConfirmButton.addEventListener("click", function () {
+        const modalElement = document.getElementById("approveModal");
+        const modal = bootstrap.Modal.getInstance(modalElement);
+        modal.hide();
+
+        const toast = document.getElementById("publishToast");
+        toast.textContent = "記事を承認しました。";
+        toast.classList.remove("d-none");
+
+        setTimeout(function () {
+            toast.classList.add("d-none");
+        }, 2500);
+
+        const statusBadge = document.getElementById("articleStatusBadge");
+        statusBadge.textContent = "承認済み";
+        statusBadge.className = "badge bg-success";
+    });
+}
+
+document.getElementById("rejectArea").classList.remove("d-none");
+
+const rejectButton = document.getElementById("rejectButton");
+
+if (rejectButton) {
+    rejectButton.addEventListener("click", function () {
+        const rejectReason = document.getElementById("rejectReason");
+
+        if (rejectReason.value.trim() === "") {
+            alert("差し戻し理由を入力してください。");
+            return;
+        }
+
+        const toast = document.getElementById("publishToast");
+        toast.textContent = "記事を差し戻しました。";
+        toast.classList.remove("d-none");
+
+        setTimeout(function () {
+            toast.classList.add("d-none");
+        }, 2500);
+
+        const statusBadge = document.getElementById("articleStatusBadge");
+        statusBadge.textContent = "差し戻し";
+        statusBadge.className = "badge bg-danger";
+    });
+}

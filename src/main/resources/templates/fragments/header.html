@@ -4,48 +4,127 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <body>
-<header th:fragment="header" class="app-header">
+    <div th:fragment="header">
+        <header class="app-header">
+            <nav class="navbar bg-white border-bottom px-4 py-2">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#sideMenu">
+                        ☰
+                    </button>
 
-    <nav class="navbar bg-white border-bottom px-4 py-2">
+                    <a class="navbar-brand d-flex align-items-center gap-2 m-0"
+                       th:href="@{/articles}">
+                        <img th:src="@{/images/header.jpg}"
+                             alt="InterBridge"
+                             class="header-logo">
+                        <span class="fw-bold app-title">InterBridge</span>
+                    </a>
+                </div>
 
-        <div class="d-flex align-items-center gap-3">
+                <div sec:authorize="isAuthenticated()"
+                     class="d-flex align-items-center gap-2">
+                    <span>👤</span>
+                    <span class="fw-semibold"
+                          sec:authentication="name"></span>
+                </div>
+            </nav>
+        </header>
 
-            <!-- メニューボタン -->
-            <button class="btn btn-outline-secondary" type="button">
-                ☰
-            </button>
-
-            <!-- ロゴ -->
-            <a class="navbar-brand d-flex align-items-center gap-2 m-0"
-               th:href="@{/articles}">
-
-                <img th:src="@{/images/logo.png}"
-                     alt="InterBridge"
-                     class="header-logo">
-
-                <span class="fw-bold app-title">InterBridge</span>
-            </a>
-
-        </div>
-
-        <!-- ログイン後 -->
-        <div sec:authorize="isAuthenticated()"
-             class="d-flex align-items-center gap-3">
-
-            <span class="fw-semibold"
-                  sec:authentication="name"></span>
-
-            <form th:action="@{/logout}" method="post"
-                  onsubmit="return confirm('ログアウトしますか？');">
-                <button type="submit" class="btn btn-outline-danger btn-sm">
-                    ログアウト
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sideMenu">
+            <div class="offcanvas-header">
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="offcanvas">
                 </button>
-            </form>
+            </div>
 
+            <div class="offcanvas-body d-flex flex-column">
+                <div class="profile-box">
+                <span class="material-symbols-outlined profile-icon">person</span>
+                    <div>
+                        <h5 class="mb-1">
+                            山田 太郎
+                        </h5>
+                        <p class="text-muted mb-2">
+                        admin@interbridge.com
+                        </p>
+                        <span class="badge bg-primary">
+                        管理者
+                        </span>
+                    </div>
+                </div>
+
+                <!--記事管理-->
+                <div class="menu-group">
+                    <a class="menu-link" data-bs-toggle="collapse" href="#articleMenu" role="button">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="material-symbols-outlined menu_icon">description</span>
+                            <span>記事管理</span>
+                        </div>
+                        <span class="material-symbols-outlined">stat_minus_1</span>
+                    </a>
+                    <div class="collapse" id="articleMenu">
+                        <a th:href="@{/articles}" class="submenu d-flex align-items-center gap-3">
+                            <span class="material-symbols-outlined menu-icon">article</span>
+                            <span>記事一覧</span>
+                        </a>
+                        <a sec:authorize="hasAnyRole('ADMIN','WRITER')" th:href="@{/articles/create}" class="submenu d-flex align-items-center gap-3">
+                            <span class="material-symbols-outlined menu-icon">note_add</span>
+                            <span>記事新規作成</span>
+                        </a>
+                    </div>
+                </div>
+                <!--日程管理-->
+                <div sec:authorize="hasAnyRole('ADMIN', 'WRITER')">
+                    <div class="menu-group">
+                        <a class="menu-link" data-bs-toggle="collapse" href="#scheduleMenu" role="button">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="material-symbols-outlined">calendar_month</span>
+                                <span>日程管理</span>
+                            </div>
+                            <span class="material-symbols-outlined">stat_minus_1</span>
+                        </a>
+                        <div class="collapse" id="scheduleMenu">
+                            <a th:href="@{/schedules}" class="submenu d-flex align-items-center gap-3">
+                                <span class="material-symbols-outlined schedule-icon">event_note</span>
+                                <span>日程一覧</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--ユーザー管理-->
+                <div sec:authorize="hasRole('ADMIN')">
+                    <div class="menu-group">
+                        <a class="menu-link" data-bs-toggle="collapse" href="#userMenu" role="button">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="material-symbols-outlined user-icon">group</span>
+                                <span>ユーザー管理</span>
+                            </div>
+                            <span class="material-symbols-outlined">stat_minus_1</span>
+                        </a>
+                        <div class="collapse" id="userMenu">
+                            <a th:href="@{/users}" class="submenu d-flex align-items-center gap-3">
+                                <span class="material-symbols-outlined user-icon">person</span>
+                                <span>ユーザー一覧</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--ログアウト-->
+                <div class="mt-auto pt-3 border-top">
+                    <form th:action="@{/logout}" method="post" onsubmit="return confirm('ログアウトしますか？');">
+                        <button type="submit" class="logout-menu">
+                            <span class="material-symbols-outlined">logout</span>
+                            <span>ログアウト</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
-
-    </nav>
-
-</header>
+    </div>
+    <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
