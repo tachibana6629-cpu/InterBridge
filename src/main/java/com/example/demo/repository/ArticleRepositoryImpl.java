@@ -105,4 +105,67 @@ public class ArticleRepositoryImpl implements ArticleRepository {
             return article;
         }, id);
     }
+
+    @Override
+    public void create(ArticleEntity article) {
+
+        String sql = """
+            INSERT INTO articles (
+                title,
+                summary,
+                content,
+                writer_id,
+                interviewee_id,
+                status,
+                created_at,
+                updated_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())
+            """;
+
+        jdbcTemplate.update(
+                sql,
+                article.getTitle(),
+                article.getSummary(),
+                article.getContent(),
+                article.getWriterId(),
+                article.getIntervieweeId(),
+                article.getStatus()
+        );
+    }
+
+    @Override
+    public void updateById(ArticleEntity article) {
+
+        String sql = """
+            UPDATE articles
+            SET
+                title = ?,
+                summary = ?,
+                content = ?,
+                interviewee_id = ?,
+                updated_at = NOW()
+            WHERE id = ?
+            """;
+
+        jdbcTemplate.update(
+                sql,
+                article.getTitle(),
+                article.getSummary(),
+                article.getContent(),
+                article.getIntervieweeId(),
+                article.getId()
+        );
+    }
+
+    @Override
+    public void deleteById(Long id) {
+
+        String sql = """
+            DELETE FROM articles
+            WHERE id = ?
+            """;
+
+        jdbcTemplate.update(sql, id);
+    }
 }

@@ -258,11 +258,12 @@
                                 キャンセル
                             </button>
 
-                            <button type="button"
-                                    id="deleteConfirmButton"
-                                    class="btn btn-danger">
-                                削除する
-                            </button>
+                            <form th:action="@{/articles/delete/{id}(id=${article.id})}" method="post">
+                                <button type="submit" class="btn btn-danger">
+                                    削除する
+                                </button>
+
+                            </form>
                         </div>
 
                     </div>
